@@ -111,51 +111,49 @@ export default function App() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen w-full bg-[#F5F2ED] dark:bg-slate-950 text-slate-900 dark:text-gray-100 font-sans transition-colors duration-500 overflow-hidden">
+    <div className="flex flex-col lg:flex-row h-[100dvh] w-full bg-[#F5F2ED] dark:bg-slate-950 text-slate-900 dark:text-gray-100 font-sans transition-colors duration-500 overflow-hidden">
       
-      {/* Left Pane: Immersive Preview (Fixed/Smaller on Mobile) */}
-      <div className="h-[35vh] lg:h-full lg:flex-1 relative flex flex-col items-center justify-center p-4 lg:p-12 bg-[#EAE7E2] dark:bg-slate-900/50 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 shrink-0">
+      {/* Left Pane: Immersive Preview (Fixed & Ultra-Compact on Mobile) */}
+      <div className="h-[25vh] lg:h-full lg:flex-1 relative flex flex-col items-center justify-center p-2 lg:p-12 bg-[#EAE7E2] dark:bg-slate-900/50 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 shrink-0 z-30 shadow-sm lg:shadow-none">
         {/* Decorative Background Elements */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-full" style={{ backgroundImage: 'radial-gradient(#000 0.5px, transparent 0.5px)', backgroundSize: '32px 32px' }}></div>
+        <div className="absolute inset-0 opacity-5 pointer-events-none overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full" style={{ backgroundImage: 'radial-gradient(#000 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}></div>
         </div>
 
-        {/* Top Floating Toolbar (Simplified for Mobile) */}
-        <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-20">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 lg:w-12 lg:h-12 bg-[#c1121f] rounded-lg lg:rounded-2xl flex items-center justify-center text-white font-serif font-bold text-lg lg:text-2xl shadow-xl shadow-[#c1121f]/30">
+        {/* Top Floating Toolbar (Minimalist for Mobile) */}
+        <div className="absolute top-3 left-4 right-4 flex items-center justify-between z-20">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 lg:w-12 lg:h-12 bg-[#c1121f] rounded-lg lg:rounded-2xl flex items-center justify-center text-white font-serif font-bold text-base lg:text-2xl shadow-lg shadow-[#c1121f]/30">
               印
             </div>
-            <div className="hidden sm:block">
-              <h1 className="text-sm lg:text-xl font-serif font-bold tracking-tight leading-none">Pro Seal Studio</h1>
-            </div>
+            <h1 className="text-xs lg:text-xl font-serif font-bold tracking-tight lg:leading-none">Pro Seal</h1>
           </div>
           
-          <div className="flex items-center gap-1.5 bg-white/50 dark:bg-slate-800/50 backdrop-blur-md p-1 rounded-xl border border-white/20">
-            <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition-all">
-              {isDarkMode ? <Sun className="h-3.5 w-3.5 lg:h-4 lg:w-4" /> : <Moon className="h-3.5 w-3.5 lg:h-4 lg:w-4" />}
+          <div className="flex items-center gap-1 bg-white/40 dark:bg-slate-800/40 backdrop-blur-md p-1 rounded-lg border border-white/20">
+            <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-1.5 rounded-md hover:bg-white dark:hover:bg-slate-700 transition-all">
+              {isDarkMode ? <Sun className="h-3 w-3 lg:h-4 lg:w-4" /> : <Moon className="h-3 w-3 lg:h-4 lg:w-4" />}
             </button>
-            <button onClick={handleReset} className="p-2 rounded-lg hover:bg-white dark:hover:bg-slate-700 transition-all text-slate-500">
-              <RotateCcw className="h-3.5 w-3.5 lg:h-4 lg:w-4" />
+            <button onClick={handleReset} className="p-1.5 rounded-md hover:bg-white dark:hover:bg-slate-700 transition-all text-slate-500">
+              <RotateCcw className="h-3 w-3 lg:h-4 lg:w-4" />
             </button>
           </div>
         </div>
 
-        {/* Main Canvas Area (Scaled Down for Mobile) */}
+        {/* Main Canvas Area (Ultra-Scaled for Mobile) */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="relative group scale-75 lg:scale-100"
+          className="relative group scale-[0.6] sm:scale-75 lg:scale-100 mt-4 lg:mt-0"
         >
           {/* Paper Texture Background */}
-          <div className="absolute -inset-8 lg:-inset-12 bg-[#FDFCF8] dark:bg-slate-800 rounded-[30px] lg:rounded-[40px] shadow-xl lg:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.15)] transition-all duration-700"></div>
+          <div className="absolute -inset-6 lg:-inset-12 bg-[#FDFCF8] dark:bg-slate-800 rounded-[24px] lg:rounded-[40px] shadow-lg lg:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.15)] transition-all duration-700"></div>
           
-          <div className="relative z-10 w-[200px] sm:w-[360px] aspect-square flex items-center justify-center">
+          <div className="relative z-10 w-[180px] sm:w-[360px] aspect-square flex items-center justify-center">
             <SealPreview state={state} svgRef={svgRef} />
           </div>
         </motion.div>
 
-        {/* Export Button (Hidden on Mobile Preview, moved to settings) */}
+        {/* Desktop Export Button */}
         <div className="hidden lg:flex absolute bottom-8">
           <button 
             onClick={exportPng}
@@ -168,17 +166,17 @@ export default function App() {
       </div>
 
       {/* Right Pane: Professional Controls (Scrollable Content) */}
-      <div className="flex-1 lg:w-[420px] lg:max-w-[420px] bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.05)] overflow-hidden">
+      <div className="flex-1 lg:w-[420px] lg:max-w-[420px] bg-white dark:bg-slate-950 flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.05)] overflow-hidden z-20">
         
-        {/* Tabs Navigation (Sticky at top of settings) */}
-        <div className="flex p-3 lg:p-4 gap-2 border-b border-slate-100 dark:border-slate-800 shrink-0">
-          <TabButton active={activeTab === 'content'} onClick={() => setActiveTab('content')} icon={<TypeIcon className="h-4 w-4" />} label="内容" />
-          <TabButton active={activeTab === 'style'} onClick={() => setActiveTab('style')} icon={<Layout className="h-4 w-4" />} label="样式" />
-          <TabButton active={activeTab === 'effects'} onClick={() => setActiveTab('effects')} icon={<Sparkles className="h-4 w-4" />} label="质感" />
+        {/* Tabs Navigation (Sticky) */}
+        <div className="flex p-2 lg:p-4 gap-1 border-b border-slate-100 dark:border-slate-800 shrink-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+          <TabButton active={activeTab === 'content'} onClick={() => setActiveTab('content')} icon={<TypeIcon className="h-3.5 w-3.5 lg:h-4 lg:w-4" />} label="内容" />
+          <TabButton active={activeTab === 'style'} onClick={() => setActiveTab('style')} icon={<Layout className="h-3.5 w-3.5 lg:h-4 lg:w-4" />} label="样式" />
+          <TabButton active={activeTab === 'effects'} onClick={() => setActiveTab('effects')} icon={<Sparkles className="h-3.5 w-3.5 lg:h-4 lg:w-4" />} label="质感" />
         </div>
 
-        {/* Scrollable Settings Area */}
-        <div className="flex-1 overflow-y-auto overscroll-contain p-6 lg:p-8 space-y-10 scrollbar-hide">
+        {/* Scrollable Settings Area - Optimized for Mobile Scrolling */}
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 lg:p-8 space-y-8 scrollbar-hide touch-pan-y">
           <AnimatePresence mode="wait">
             {activeTab === 'content' && (
               <motion.div 
